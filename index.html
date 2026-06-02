@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PICRAT Framework — Repton Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2c5b;
+    --navy-light: #223470;
+    --navy-mid: #2a3f7e;
+    --gold: #c9a84c;
+    --gold-light: #e0c57a;
+    --gold-pale: #f7f0dc;
+    --cream: #faf8f3;
+    --text-dark: #1a1a1a;
+    --text-mid: #3a3a4a;
+    --text-muted: #6b6b7b;
+    --border: rgba(201,168,76,0.25);
+    --cell-passive-r: #eef2fa;
+    --cell-passive-a: #dce6f7;
+    --cell-passive-t: #c8d9f5;
+    --cell-int-r: #e8f5ec;
+    --cell-int-a: #ccebda;
+    --cell-int-t: #aadec6;
+    --cell-create-r: #fff8e6;
+    --cell-create-a: #fdf0c0;
+    --cell-create-t: #f7e280;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Fira Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 80px
+    );
+  }
+  .header-rule {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1.2rem;
+  }
+  .school-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+  .header h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 3rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    position: relative;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.7rem;
+    position: relative;
+  }
+  .axis-labels {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.8rem;
+    position: relative;
+  }
+  .axis-pill {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 2rem;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    max-width: 780px;
+    margin: 2.5rem auto;
+    padding: 0 2rem;
+    text-align: center;
+  }
+  .intro p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+  .intro strong { font-weight: 500; color: var(--navy); }
+
+  /* ── DIMENSION EXPLAINER CARDS ── */
+  .dimensions {
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .dim-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .dim-card-head {
+    background: var(--navy);
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .dim-badge {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 1.5rem;
+  }
+  .dim-card-head h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.03em;
+  }
+  .dim-card-body { padding: 1rem 1.2rem; }
+  .dim-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    align-items: flex-start;
+  }
+  .dim-item:last-child { border-bottom: none; }
+  .dim-letter {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 1.2rem;
+    line-height: 1.3;
+  }
+  .dim-text strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.15rem;
+  }
+  .dim-text span {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ── MATRIX SECTION ── */
+  .matrix-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
+  }
+  .matrix-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .matrix-title h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .matrix-title p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    font-weight: 300;
+  }
+
+  .matrix-wrap {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 0;
+  }
+
+  /* RAT column headers — top row */
+  .col-head {
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+    margin: 0 4px;
+  }
+  .col-head.replacement  { background: #d4dff5; grid-column:2; grid-row:1; }
+  .col-head.amplification{ background: #bdd6c9; grid-column:3; grid-row:1; }
+  .col-head.transformation{ background: #f7e280; grid-column:4; grid-row:1; }
+  .col-head .ch-letter {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1;
+    display: block;
+  }
+  .col-head.replacement .ch-letter  { color: #1e3a7a; }
+  .col-head.amplification .ch-letter{ color: #0e4a2c; }
+  .col-head.transformation .ch-letter{ color: #6b5200; }
+  .col-head .ch-word {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.1rem;
+  }
+  .col-head.replacement .ch-word  { color: #2a4fa0; }
+  .col-head.amplification .ch-word{ color: #165c38; }
+  .col-head.transformation .ch-word{ color: #7a5e00; }
+
+  /* PIC row headers — right side */
+  .row-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.25rem;
+    border-radius: 8px 0 0 8px;
+    margin: 4px 0;
+  }
+  .row-head.creative     { background: #fdf5d0; grid-column:1; }
+  .row-head.interactive  { background: #d9e8df; grid-column:1; }
+  .row-head.passive      { background: #e8edf8; grid-column:1; }
+  .row-head .rh-letter {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .row-head.creative .rh-letter    { color: #6b5200; }
+  .row-head.interactive .rh-letter { color: #0e4a2c; }
+  .row-head.passive .rh-letter     { color: #1e3a7a; }
+  .row-head .rh-word {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.3;
+    margin-top: 0.2rem;
+  }
+  .row-head.creative .rh-word    { color: #7a5e00; }
+  .row-head.interactive .rh-word { color: #165c38; }
+  .row-head.passive .rh-word     { color: #2a4fa0; }
+
+  /* CELLS */
+  .cell {
+    border-radius: 6px;
+    margin: 4px;
+    padding: 1rem 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    border: 1.5px solid transparent;
+  }
+  .cell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26,44,91,0.12);
+    border-color: var(--navy);
+    z-index: 2;
+  }
+  .cell.active {
+    border-color: var(--navy);
+    box-shadow: 0 6px 20px rgba(26,44,91,0.18);
+    z-index: 3;
+  }
+
+  /* cell colour scheme — diagonal from P·R (bottom-left, cool blue) to C·T (top-right, gold) */
+  .cell-pr { background: #d4dff5; }
+  .cell-pa { background: #dce6f7; }
+  .cell-pt { background: #c8d9f5; }
+  .cell-ir { background: #cce3d6; }
+  .cell-ia { background: #bdd8cb; }
+  .cell-it { background: #aacfc0; }
+  .cell-cr { background: #fdf5d0; }
+  .cell-ca { background: #fdf0c0; }
+  .cell-ct { background: #f7e280; border: 2px solid var(--gold); }
+
+  .cell-code {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(26,44,91,0.5);
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+  .cell-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 0.35rem;
+  }
+  .cell-blurb {
+    font-size: 0.73rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.45;
+  }
+  .cell-example {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(26,44,91,0.1);
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .cell-arrow {
+    position: absolute;
+    top: 8px; right: 9px;
+    font-size: 0.65rem;
+    color: rgba(26,44,91,0.3);
+    transition: color 0.15s;
+  }
+  .cell:hover .cell-arrow { color: var(--navy); }
+
+  /* gold star on CT */
+  .star-badge {
+    position: absolute;
+    top: -7px; right: -7px;
+    width: 22px; height: 22px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    max-width: 960px;
+    margin: 0 auto 0;
+    padding: 0 2rem;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+  }
+  .detail-panel.open {
+    max-height: 600px;
+    margin-bottom: 1.5rem;
+  }
+  .detail-inner {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .detail-inner h3 {
+    grid-column: 1 / -1;
+    font-family: 'EB Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+  .detail-inner h3 span { color: var(--gold); }
+  .detail-col h4 {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .detail-col p {
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.55;
+  }
+  .detail-col ul {
+    list-style: none;
+    padding: 0;
+  }
+  .detail-col ul li {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-left: 0.85rem;
+    position: relative;
+  }
+  .detail-col ul li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--gold);
+  }
+
+  /* ── RESOURCES ── */
+  .resources {
+    max-width: 960px;
+    margin: 1rem auto 3rem;
+    padding: 0 2rem;
+  }
+  .resources-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.9rem;
+  }
+  .res-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, transform 0.15s;
+    display: block;
+  }
+  .res-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .res-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .res-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+    line-height: 1.3;
+  }
+  .res-desc {
+    font-size: 0.73rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .res-link-tag {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold-light);
+    padding-bottom: 1px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+  .footer p {
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.04em;
+  }
+  .footer strong { color: var(--gold); font-weight: 500; }
+
+  @media (max-width: 640px) {
+    .dimensions { grid-template-columns: 1fr; }
+    .matrix-wrap { grid-template-columns: 52px 1fr 1fr 1fr; }
+    .cell { padding: 0.6rem 0.5rem; }
+    .cell-blurb { display: none; }
+    .detail-inner { grid-template-columns: 1fr; }
+    .header h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-rule"></div>
+  <p class="school-name">Repton Dubai · Digital Learning</p>
+  <h1>The <span>PICRAT</span> Framework</h1>
+  <p class="header-sub">Evaluating technology use in the classroom</p>
+  <div class="axis-labels">
+    <span class="axis-pill">RAT — x-axis: Teacher's Pedagogical Impact →</span>
+    <span class="axis-pill">PIC — y-axis: Student Relationship ↑</span>
+  </div>
+</header>
+
+<section class="intro">
+  <p>PICRAT helps us move beyond <strong>"are we using technology?"</strong> to the more important question: <strong>"how is technology enhancing learning?"</strong> Developed by Kimmons, Graham &amp; West (2020), it combines two dimensions into a practical 3×3 matrix — click any cell to explore it.</p>
+</section>
+
+<section class="dimensions">
+  <div class="dim-card">
+    <div class="dim-card-head">
+      <span class="dim-badge">PIC</span>
+      <h3>Student relationship with technology</h3>
+    </div>
+    <div class="dim-card-body">
+      <div class="dim-item">
+        <span class="dim-letter">P</span>
+        <div class="dim-text">
+          <strong>Passive</strong>
+          <span>Students receive information — watching, listening, reading without interaction.</span>
+        </div>
+      </div>
+      <div class="dim-item">
+        <span class="dim-letter">I</span>
+        <div class="dim-text">
+          <strong>Interactive</strong>
+          <span>Students engage with content — responding, navigating, practising.</span>
+        </div>
+      </div>
+      <div class="dim-item">
+        <span class="dim-letter">C</span>
+        <div class="dim-text">
+          <strong>Creative</strong>
+          <span>Students produce something new — applying knowledge through digital creation.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dim-card">
+    <div class="dim-card-head">
+      <span class="dim-badge">RAT</span>
+      <h3>Teacher's use vs traditional practice</h3>
+    </div>
+    <div class="dim-card-body">
+      <div class="dim-item">
+        <span class="dim-letter">R</span>
+        <div class="dim-text">
+          <strong>Replacement</strong>
+          <span>Technology replaces a traditional tool with no change to the learning experience.</span>
+        </div>
+      </div>
+      <div class="dim-item">
+        <span class="dim-letter">A</span>
+        <div class="dim-text">
+          <strong>Amplification</strong>
+          <span>Technology makes learning more efficient, engaging, or accessible than before.</span>
+        </div>
+      </div>
+      <div class="dim-item">
+        <span class="dim-letter">T</span>
+        <div class="dim-text">
+          <strong>Transformation</strong>
+          <span>Technology enables entirely new learning experiences not previously possible.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATRIX -->
+<section class="matrix-section">
+  <div class="matrix-title">
+    <h2>The 3×3 Matrix</h2>
+    <p>Click any cell to see a full description, classroom examples, and reflection prompts.</p>
+  </div>
+
+  <div class="matrix-wrap">
+    <!-- Corner spacer top-left -->
+    <div style="grid-column:1;grid-row:1;"></div>
+
+    <!-- RAT column headers (top row) -->
+    <div class="col-head replacement"><span class="ch-letter">R</span><span class="ch-word">Replacement</span></div>
+    <div class="col-head amplification"><span class="ch-letter">A</span><span class="ch-word">Amplification</span></div>
+    <div class="col-head transformation"><span class="ch-letter">T</span><span class="ch-word">Transformation</span></div>
+
+    <!-- ROW 1 (top): Creative -->
+    <div class="row-head creative" style="grid-row:2">
+      <span class="rh-letter">C</span>
+      <span class="rh-word">Crea&shy;tive</span>
+    </div>
+    <div class="cell cell-cr" data-id="cr" onclick="toggleCell(this)" style="grid-column:2;grid-row:2">
+      <span class="cell-code">C·R</span>
+      <div class="cell-title">Digital creation, same outcome</div>
+      <div class="cell-blurb">Students create digitally, but the product could have been made on paper.</div>
+      <div class="cell-example">e.g. Typing up a handwritten essay in Word.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+    <div class="cell cell-ca" data-id="ca" onclick="toggleCell(this)" style="grid-column:3;grid-row:2">
+      <span class="cell-code">C·A</span>
+      <div class="cell-title">Enhanced creation</div>
+      <div class="cell-blurb">Technology makes the creative process significantly richer, faster, or more refined.</div>
+      <div class="cell-example">e.g. Using Canva to produce an infographic — cleaner than a poster but same concept.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+    <div class="cell cell-ct" data-id="ct" onclick="toggleCell(this)" style="grid-column:4;grid-row:2">
+      <span class="cell-code">C·T</span>
+      <div class="cell-title">Creative transformation</div>
+      <div class="cell-blurb">Students create authentic, complex digital products that were simply impossible before. The aspirational goal.</div>
+      <div class="cell-example">e.g. Students co-create a multilingual digital story using AI, publish globally, and reflect on audience response.</div>
+      <span class="cell-arrow">▼</span>
+      <div class="star-badge">★</div>
+    </div>
+
+    <!-- ROW 2 (middle): Interactive -->
+    <div class="row-head interactive" style="grid-row:3">
+      <span class="rh-letter">I</span>
+      <span class="rh-word">Inter&shy;active</span>
+    </div>
+    <div class="cell cell-ir" data-id="ir" onclick="toggleCell(this)" style="grid-column:2;grid-row:3">
+      <span class="cell-code">I·R</span>
+      <div class="cell-title">Digital interaction, unchanged task</div>
+      <div class="cell-blurb">Students interact with tech but the pedagogical task is identical to offline.</div>
+      <div class="cell-example">e.g. Completing a Kahoot quiz that mirrors a paper worksheet.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+    <div class="cell cell-ia" data-id="ia" onclick="toggleCell(this)" style="grid-column:3;grid-row:3">
+      <span class="cell-code">I·A</span>
+      <div class="cell-title">Richer engagement</div>
+      <div class="cell-blurb">Students interact in ways that are more effective, efficient, or motivating than offline.</div>
+      <div class="cell-example">e.g. Collaborative annotation of a shared Google Doc with real-time peer discussion.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+    <div class="cell cell-it" data-id="it" onclick="toggleCell(this)" style="grid-column:4;grid-row:3">
+      <span class="cell-code">I·T</span>
+      <div class="cell-title">Transformative interaction</div>
+      <div class="cell-blurb">Students engage in ways that weren't possible before technology existed.</div>
+      <div class="cell-example">e.g. Students give and receive feedback via Flipgrid video responses to global peers.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+
+    <!-- ROW 3 (bottom): Passive -->
+    <div class="row-head passive" style="grid-row:4">
+      <span class="rh-letter">P</span>
+      <span class="rh-word">Pas&shy;sive</span>
+    </div>
+    <div class="cell cell-pr" data-id="pr" onclick="toggleCell(this)" style="grid-column:2;grid-row:4">
+      <span class="cell-code">P·R</span>
+      <div class="cell-title">Digital delivery, same pedagogy</div>
+      <div class="cell-blurb">Tech replaces a tool; students still passively consume. No learning change.</div>
+      <div class="cell-example">e.g. Showing a YouTube video instead of reading aloud from a textbook.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+    <div class="cell cell-pa" data-id="pa" onclick="toggleCell(this)" style="grid-column:3;grid-row:4">
+      <span class="cell-code">P·A</span>
+      <div class="cell-title">Enhanced delivery</div>
+      <div class="cell-blurb">Technology makes passive content richer or more accessible than a traditional tool could.</div>
+      <div class="cell-example">e.g. An annotated video with subtitles, pause points, and linked glossary terms.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+    <div class="cell cell-pt" data-id="pt" onclick="toggleCell(this)" style="grid-column:4;grid-row:4">
+      <span class="cell-code">P·T</span>
+      <div class="cell-title">New learning experiences</div>
+      <div class="cell-blurb">Content exposure impossible without tech — students still passively receive it.</div>
+      <div class="cell-example">e.g. A live virtual field trip to a museum in another country, streamed to class.</div>
+      <span class="cell-arrow">▼</span>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL PANEL -->
+<div class="detail-panel" id="detailPanel">
+  <div class="detail-inner" id="detailInner">
+    <h3 id="detailTitle">Cell Detail</h3>
+    <div class="detail-col">
+      <h4>Description</h4>
+      <p id="detailDesc"></p>
+    </div>
+    <div class="detail-col">
+      <h4>Classroom examples</h4>
+      <ul id="detailExamples"></ul>
+    </div>
+    <div class="detail-col">
+      <h4>Reflection question</h4>
+      <p id="detailReflect"></p>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<section class="resources">
+  <h2 class="resources-title">School Resources &amp; Policies</h2>
+  <div class="res-grid">
+    <a href="YOUR_SHAREPOINT_LINK_HERE" class="res-card" target="_blank">
+      <div class="res-icon">📋</div>
+      <div class="res-label">IT Acceptable Use Policy</div>
+      <div class="res-desc">Guidelines for responsible use of school technology by staff and students.</div>
+      <span class="res-link-tag">Open on SharePoint →</span>
+    </a>
+    <a href="YOUR_SHAREPOINT_LINK_HERE" class="res-card" target="_blank">
+      <div class="res-icon">💻</div>
+      <div class="res-label">Device Policy</div>
+      <div class="res-desc">Approved devices, BYOD rules, and device management guidelines.</div>
+      <span class="res-link-tag">Open on SharePoint →</span>
+    </a>
+    <a href="YOUR_SHAREPOINT_LINK_HERE" class="res-card" target="_blank">
+      <div class="res-icon">🔐</div>
+      <div class="res-label">Data Protection &amp; GDPR</div>
+      <div class="res-desc">How we collect, store, and protect student and staff data.</div>
+      <span class="res-link-tag">Open on SharePoint →</span>
+    </a>
+    <a href="YOUR_SHAREPOINT_LINK_HERE" class="res-card" target="_blank">
+      <div class="res-icon">🌐</div>
+      <div class="res-label">Approved EdTech Tools</div>
+      <div class="res-desc">The vetted list of platforms and apps approved for classroom use.</div>
+      <span class="res-link-tag">Open on SharePoint →</span>
+    </a>
+    <a href="YOUR_SHAREPOINT_LINK_HERE" class="res-card" target="_blank">
+      <div class="res-icon">📚</div>
+      <div class="res-label">Digital Learning CPD</div>
+      <div class="res-desc">Professional development resources and training pathways for staff.</div>
+      <span class="res-link-tag">Open on SharePoint →</span>
+    </a>
+    <a href="https://www.cognita.com/news-and-views/using-technology-purposefully-why-picrat-matters-for-our-digital-learning-strategy/" class="res-card" target="_blank">
+      <div class="res-icon">🔗</div>
+      <div class="res-label">Cognita PICRAT Article</div>
+      <div class="res-desc">The original Cognita article on why PICRAT matters for digital learning strategy.</div>
+      <span class="res-link-tag">Open article →</span>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><strong>Repton Dubai</strong> · Digital Learning · PICRAT Framework (Kimmons, Graham &amp; West, 2020)</p>
+</footer>
+
+<script>
+const cellData = {
+  pr: {
+    title: "Passive · Replacement (P·R)",
+    desc: "Technology is used as a straight swap for a traditional tool — a video instead of a spoken explanation, a PDF instead of a printed worksheet. Students still passively receive the content, and the pedagogy is unchanged.",
+    examples: ["Playing a YouTube video instead of reading aloud", "Displaying a scanned textbook page on the board", "Sharing a PDF worksheet digitally"],
+    reflect: "If the technology disappeared tomorrow, would this lesson look identical? If yes, it's likely in the P·R space. How could you shift the student role from passive receiver to active participant?"
+  },
+  ir: {
+    title: "Interactive · Replacement (I·R)",
+    desc: "Students interact with the technology, but the learning task itself is functionally identical to a paper-based or offline equivalent. The digital interaction adds convenience but not pedagogical depth.",
+    examples: ["A Kahoot quiz replicating a paper test", "Typing answers into a digital form instead of a worksheet", "Online multiple-choice comprehension check"],
+    reflect: "Is the interaction meaningful — does it change what the student learns or how they think — or is it just the same task with a screen in front of it?"
+  },
+  cr: {
+    title: "Creative · Replacement (C·R)",
+    desc: "Students produce a digital artifact, but the creative product and cognitive demand are equivalent to what could have been produced without technology. The digital medium adds no new dimension.",
+    examples: ["Typing up a handwritten essay in Word", "Reproducing a poster digitally that could equally be hand-drawn", "Recording a presentation that was already scripted on paper"],
+    reflect: "Does the digital medium meaningfully change the thinking involved, or does it simply change the medium? What would happen if you asked students to publish, share, or iterate on their creation?"
+  },
+  pa: {
+    title: "Passive · Amplification (P·A)",
+    desc: "Students still primarily consume content, but the technology makes that content significantly richer, more accessible, or more efficient than a traditional tool could. The learning experience is genuinely improved.",
+    examples: ["An annotated, chaptered video with embedded comprehension checks", "A multilingual resource with auto-subtitles enabling inclusion", "Interactive textbook with embedded audio, images, and links"],
+    reflect: "How does the technology make this content more accessible or richer than it could otherwise be? Is there an opportunity to shift from passive consumption toward interaction?"
+  },
+  ia: {
+    title: "Interactive · Amplification (I·A)",
+    desc: "Students engage with technology in ways that are more effective, efficient, or motivating than the offline equivalent. The digital tool genuinely enhances the quality or depth of the interaction.",
+    examples: ["Collaborative annotation on a shared Google Doc with real-time peer feedback", "Using Mentimeter to surface every student's thinking instantly", "Formative assessment via diagnostic platforms with immediate teacher insight"],
+    reflect: "In what specific ways does this interaction go beyond what paper-based work could achieve? How does the technology give you or your students insight you wouldn't otherwise have?"
+  },
+  ca: {
+    title: "Creative · Amplification (C·A)",
+    desc: "Technology makes the creative process richer, more refined, or more efficient in meaningful ways. The final product is better — or the process of creating it develops thinking more deeply — than an offline alternative.",
+    examples: ["Using Canva or Adobe Express to produce a professional-quality publication", "Creating a podcast using Audacity — editing, layering, and mixing audio", "Building a website that requires structuring and presenting knowledge purposefully"],
+    reflect: "Does the technology allow students to produce something qualitatively better, or engage more deeply in craft and refinement? What skills are being developed through the act of creation itself?"
+  },
+  pt: {
+    title: "Passive · Transformation (P·T)",
+    desc: "Technology enables students to access content or experiences that were simply impossible in a traditional classroom — yet students are still primarily in a receiving, observational role.",
+    examples: ["A live-streamed virtual field trip to a museum or historical site abroad", "A real-time NASA feed showing a satellite image from orbit", "A video call with an expert scientist in another country, structured as a lecture"],
+    reflect: "This is a genuinely new experience — but how might you design an active element that allows students to engage, question, or respond to what they're witnessing?"
+  },
+  it: {
+    title: "Interactive · Transformation (I·T)",
+    desc: "Students interact with content, people, or processes in ways that technology has made possible for the first time. The cognitive or collaborative experience is fundamentally different from what could happen offline.",
+    examples: ["Students give and receive feedback via video messages to an international class", "Using a simulation to test scientific hypotheses in real time", "Co-authoring a living document with students in a partner school globally"],
+    reflect: "What new kind of thinking, collaborating, or problem-solving is this interaction making possible? Would this experience have been conceivable ten years ago?"
+  },
+  ct: {
+    title: "Creative · Transformation (C·T) ★",
+    desc: "The aspirational cell. Students use technology to produce authentic, complex, publishable work that was impossible before. This requires higher-order thinking, real-world application, and often a real audience. Technology is not a tool but the medium for a fundamentally new kind of learning.",
+    examples: ["Students co-create a multilingual digital story using AI tools, publish it globally, and analyse audience response across cultures", "A student-led documentary using drone footage, interviews, and professional editing, submitted to a real film festival", "Building and deploying a working app or website that solves a real community problem"],
+    reflect: "Is there a real audience, a real purpose, or a real-world impact? Does this task develop skills and understanding that couldn't emerge any other way? This is the aspirational destination — not required every lesson, but worth designing towards."
+  }
+};
+
+let activeCell = null;
+
+function toggleCell(el) {
+  const id = el.dataset.id;
+  const panel = document.getElementById('detailPanel');
+  
+  if (activeCell === el) {
+    el.classList.remove('active');
+    panel.classList.remove('open');
+    activeCell = null;
+    return;
+  }
+
+  if (activeCell) activeCell.classList.remove('active');
+  el.classList.add('active');
+  activeCell = el;
+
+  const data = cellData[id];
+  document.getElementById('detailTitle').innerHTML = data.title.replace('★', '<span>★</span>');
+  document.getElementById('detailDesc').textContent = data.desc;
+  
+  const ul = document.getElementById('detailExamples');
+  ul.innerHTML = data.examples.map(e => `<li>${e}</li>`).join('');
+  
+  document.getElementById('detailReflect').textContent = data.reflect;
+  
+  panel.classList.add('open');
+  
+  setTimeout(() => {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+</script>
+</body>
+</html>
